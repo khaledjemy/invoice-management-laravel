@@ -25,6 +25,7 @@ class InvoiceController extends Controller
     }
 
         if ($request->ajax()) {
+
             return view('invoices_table', compact('invoices'))->render();
         }
 
@@ -69,7 +70,7 @@ class InvoiceController extends Controller
 
         $invoice->update(['total' => $total]);
 
-        return  response()->json(['success' => true]);;
+        return  response()->json([ 'invoice' => $invoice]);;
     }
 
 
@@ -115,12 +116,10 @@ class InvoiceController extends Controller
             'total'         => 0
         ]);
 
-        // حذف items القديمة
         $invoice->items()->delete();
 
         $total = 0;
 
-        // إضافة items الجديدة
         foreach ($request->items as $item) {
 
             $lineTotal = $item['qty'] * $item['price'];
@@ -135,18 +134,10 @@ class InvoiceController extends Controller
             $total += $lineTotal;
         }
 
-        // تحديث الإجمالي
         $invoice->update(['total' => $total]);
 
         return response()->json([
-            'success' => true,
-            'invoice' => [
-                'id'             => $invoice->id,
-                'invoice_number' => $invoice->invoice_number,
-                'client_name'    => $invoice->client->name,
-                'total'          => $invoice->total,
-                'invoice_date'   => $invoice->invoice_date,
-            ]
+            'invoice' => $invoice
         ]);
     }
 

@@ -191,6 +191,7 @@ $(document).on('input', '.qty, .price', function(){
                     items: items
                 },
                 success: function(res){
+               // console.log(res);
                 let rowHtml = `
                 <tr id="invoice-${res.invoice.id}">
                     <td>${res.invoice.invoice_number}</td>
@@ -221,6 +222,7 @@ $(document).on('input', '.qty, .price', function(){
                    
                 },
                 error: function(err){
+                    console.log(err);
                     let errors = err.responseJSON?.errors || {};
                     let html = '';
                     $.each(res.responseJSON.errors, function(k,v){
